@@ -458,19 +458,75 @@
         </div>
     </div>
     
-    <!-- Socket.IO -->
+    <!-- Load Socket.IO from server -->
     <script src="/socket.io/socket.io.js"></script>
     
-    <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Load Three.js directly -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/examples/js/controls/OrbitControls.js"></script>
     
-    <!-- Add PointerLockControls from CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <!-- Game initialization script -->
+    <script>
+        // Use window properties instead of let declarations to avoid conflicts with game.js
+        // Initialize DOM elements
+        document.addEventListener('DOMContentLoaded', function() {
+            window.nameInput = document.getElementById('nameInput');
+            window.joinButton = document.getElementById('joinButton');
+            window.joinScreen = document.getElementById('joinScreen');
+            window.loadingScreen = document.getElementById('loadingScreen');
+            
+            // Set up join button event listener
+            if (window.joinButton) {
+                window.joinButton.addEventListener('click', handleJoinButtonClick);
+            }
+            
+            // Allow pressing Enter to join
+            if (window.nameInput) {
+                window.nameInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        handleJoinButtonClick();
+                    }
+                });
+            }
+        });
+        
+        // Handle join button click
+        function handleJoinButtonClick() {
+            console.log('Join button clicked');
+            
+            if (!window.nameInput || !window.nameInput.value.trim()) {
+                alert('Please enter your name to join the game.');
+                return;
+            }
+            
+            const playerName = window.nameInput.value.trim();
+            console.log('Player name:', playerName);
+            
+            // Store player name globally
+            window.playerName = playerName;
+            
+            // Hide join screen
+            if (window.joinScreen) {
+                window.joinScreen.style.display = 'none';
+            }
+            
+            // Show loading screen
+            if (window.loadingScreen) {
+                window.loadingScreen.style.display = 'flex';
+            }
+            
+            // If the game is already loaded, call joinGame
+            if (window.joinGame) {
+                console.log('Game already loaded, calling joinGame');
+                window.joinGame();
+            } else {
+                console.log('Game not loaded yet, will join after loading');
+                // The game will call joinGame when it's ready
+            }
+        }
+    </script>
     
-    <!-- Add OrbitControls from CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    
-    <!-- Load game.js after Three.js is initialized -->
+    <!-- Load the game script -->
     <script src="game.js"></script>
 </body>
 </html> 
